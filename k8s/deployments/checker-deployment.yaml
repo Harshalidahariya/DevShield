@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: checker
+  namespace: tenant-a
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: checker
+
+  template:
+    metadata:
+      labels:
+        app: checker
+
+    spec:
+      containers:
+        - name: checker
+          image: harshalidahariya/devshield-checker:v1
+          imagePullPolicy: Always
+
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: DATABASE_URL

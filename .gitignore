@@ -1,0 +1,27 @@
+# Node Modules
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+
+# Build files
+dist/
+build/
+
+# VS Code
+.vscode/
+
+# Kubernetes secrets
+secrets.yaml
+
+# OS files
+.DS_Store
+Thumbs.db

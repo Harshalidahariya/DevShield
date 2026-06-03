@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "devshield.fullname" . }}-test-connection"
+  labels:
+    {{- include "devshield.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "devshield.fullname" . }}:{{ .Values.service.port }}']
+  restartPolicy: Never

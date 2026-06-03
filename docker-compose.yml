@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: devshield-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: devshield
+    ports:
+      - "5432:5432"
+    volumes:
+      - devshield_pgdata:/var/lib/postgresql/data
+    networks:
+      - devshield-net
+
+  api:
+    build: ./api
+    container_name: devshield-api
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://admin:admin@postgres:5432/devshield
+    ports:
+      - "8000:8000"
+    networks:
+      - devshield-net
+
+  checker:
+    build: ./checker
+    container_name: devshield-checker
+    depends_on:
+      - postgres
+      - api
+    environment:
+      DATABASE_URL: postgresql://admin:admin@postgres:5432/devshield
+    networks:
+      - devshield-net
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: devshield-frontend
+    depends_on:
+      - api
+    ports:
+      - "3000:80"
+    networks:
+      - devshield-net
+
+volumes:
+  devshield_pgdata:
+
+networks:
+  devshield-net:
+    driver: bridge
